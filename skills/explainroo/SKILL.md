@@ -11,7 +11,7 @@ instead. The command examples below shorten this to plain `explainroo`, so type
 the full form when you run them. `npx` does not install an `explainroo`
 command on `PATH`.
 
-This page tells you, the coding agent, how to make a video with explainroo.
+This page tells you how to make a video with explainroo.
 The user gives you a topic, maybe with a length or a style. You write the words
 and the pictures, and explainroo makes the video. A long docs topic has
 sections, and `explainroo docs <topic> --sections` lists them. Print only the
@@ -55,7 +55,7 @@ the user's own account, and only when you run a command that uses them.
 | --- | --- | --- | --- | --- |
 | OpenRouter | AI images (`image`) and AI clips (`clip`) | one key for both, from `connect openrouter` | yes, per image and per second of clip | the prompt and any reference images, also for the company that runs the model |
 | ElevenLabs, Cartesia | a paid voice | a key | yes, per character | the narration text, when narration is made |
-| Blotato | posting with `publish` | a key | yes, creating the key starts its paid plan | the video, its title and its text |
+| Blotato (paid partner) | posting with `publish` | a key | yes, creating the key starts its paid plan | the video, its title and its text |
 | A presenter service, none yet | AI presenters (`presenter`) | a key | yes | the narration of a scene |
 | YouTube | posting with `publish` | a sign-in with the user's own Google client | no | the video, its title and its description |
 | Buffer | posting with `publish` | a sign-in | no, on Buffer's free plan | the title, the text and a link to the video |
@@ -68,9 +68,9 @@ reads the same list when it lists clips, at most once a day. `share` will
 upload the video and its title to explainroo.com, and sends nothing until that
 service runs.
 `capture` loads the page you name, and `formats add` clones the Git address
-you name. The models and fonts download the first time, and `doctor --fetch`
-may download espeak-ng's packages. Nothing of the user's goes along. Nothing
-else leaves the computer, and everything else is free.
+you name. The voice runtime, models and fonts download once, and
+`doctor --fetch` may download espeak-ng's packages. Nothing of the user's goes
+along. Nothing else leaves the computer, and everything else is free.
 
 ## Before you start
 
@@ -82,9 +82,9 @@ npx --yes explainroo doctor --fetch
 ```
 
 `doctor` checks Node, ffmpeg and Chrome, and the extra programs some
-languages need. With `--fetch` it also downloads the speech models that
-setup needs, the first time only: about 400 MB for English, and 252 MB for
-another language. Each part is `ready`, `missing` with how to get it, or
+languages need. `--fetch` also gets the voice runtime and the models that
+setup needs, once: about 860 MB for English, and 252 MB more for another
+language. Each part is `ready`, `missing` with how to get it, or
 `not needed` for this setup. `doctor videos/<name>` checks what that
 project's languages and voices need, and before the project exists,
 `doctor --language es` checks one language. On Debian and Ubuntu,

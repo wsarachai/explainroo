@@ -363,10 +363,10 @@ test('the README says what leaves the computer for each command that sends somet
   assert.doesNotMatch(readme, /none of this leaves/i);
 });
 
-test('the README marks the hosted link and partners as coming, and labels a partner as paid', () => {
+test('the README marks the hosted link as coming, and Blotato as a paid partner', () => {
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
   const partners = readme.slice(readme.indexOf('## Partners'), readme.indexOf('\n## ', readme.indexOf('## Partners')));
-  for (const words of ['Partners are coming', 'There are none yet', '"paid partner"', 'free choices stay first', 'never to pick a paid service for you']) assert.ok(partners.replace(/\s+/g, ' ').includes(words), words);
+  for (const words of ["Blotato is Explainroo's first paid partner for posting", 'This is a partner link.', '"paid partner"', 'free choices stay first', 'never to pick a paid service for you']) assert.ok(partners.replace(/\s+/g, ' ').includes(words), words);
   assert.match(readme, /`explainroo share`[^]*?That hosted service is coming\./);
 });
 
@@ -419,7 +419,7 @@ test('the docs say that verify takes --size, that German is a language, and that
   assert.ok(oneLine(page('sizes')).includes('Bold captions are one line, so their band is shorter and the content area taller.'));
   assert.match(page('settings'), /^\| `language` \| `en` \| .*and `de` with a paid voice or a recording/m);
   assert.ok(oneLine(read('README.md')).includes('For narration with Kokoro, the free voice, in Spanish, French, Italian, Portuguese or Hindi, also install'));
-  assert.ok(oneLine(read('AGENTS.md')).includes('With `--fetch` it also downloads the speech models that setup needs, the first time only: about 400 MB for English, and 252 MB for another language.'));
+  assert.ok(oneLine(read('AGENTS.md')).includes('`--fetch` also gets the voice runtime and the models that setup needs, once: about 860 MB for English, and 252 MB more for another language.'));
   const sizes = run('sizes').stdout;
   assert.match(sizes, /--size on init, preview, still, sheet, check, render or export\./);
 });
